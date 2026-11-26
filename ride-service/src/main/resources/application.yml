@@ -1,0 +1,26 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ride-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/ridelink_ride}
+
+jwt:
+  secret: ${JWT_SECRET:ridelink-super-secret-key-for-jwt-signing-must-be-long-enough-256bits}
+  expiration: 86400000
+
+services:
+  driver-url: ${DRIVER_SERVICE_URL:http://localhost:8082}
+  account-url: ${ACCOUNT_SERVICE_URL:http://localhost:8081}
+  payment-url: ${PAYMENT_SERVICE_URL:http://localhost:8084}
+
+pricing:
+  base-fare: 100.0
+  per-km: 50.0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

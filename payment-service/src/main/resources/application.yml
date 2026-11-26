@@ -1,0 +1,17 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: payment-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/ridelink_payment}
+
+jwt:
+  secret: ${JWT_SECRET:ridelink-super-secret-key-for-jwt-signing-must-be-long-enough-256bits}
+  expiration: 86400000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
